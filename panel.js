@@ -65,7 +65,7 @@ function buildTextCard(item) {
   badge.textContent = "TEXT";
   const actions = document.createElement("div");
   actions.className = "actions";
-  actions.append(button("本文", "body"), button("編集", "edit"), button("削除", "del", "del"));
+  actions.append(button("本文をコピー", "body"), button("編集", "edit"), button("削除", "del", "del"));
   card.append(quote, badge);
   if (item.source) {
     const src = document.createElement("span");
@@ -129,7 +129,7 @@ async function copyPng(item) {
 
 // 既定の動作: 静止画は PNG、GIF・動画は元 URL(Discord などが貼り付け先で展開する)。
 // アニメのまま貼りたいが URL が展開されないサイト(X など)ではカードをドラッグする。
-// 語録は出典があれば「— 出典」を添える。本文だけ欲しいときは「本文」ボタン。
+// 語録は出典があれば「— 出典」を添える。本文だけ欲しいときは「本文をコピー」ボタン。
 const quoteText = (item) => (item.source ? `${item.text}\n— ${item.source}` : item.text);
 
 async function primaryCopy(item) {
