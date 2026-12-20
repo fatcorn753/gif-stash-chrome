@@ -45,11 +45,21 @@ GIF Stash
 
 画像・動画・テキストを保存して、すぐ貼り付けられるようにする。
 
-## プライバシー
+## プライバシー(管理画面の「プライバシー」タブ)
 
-データの収集なし。プライバシーポリシー: https://github.com/fatcorn753/gif-stash-chrome/blob/main/PRIVACY.md
+- プライバシーポリシーの URL: https://github.com/fatcorn753/gif-stash-chrome/blob/main/PRIVACY.md
+- 収集するユーザーデータ: 選ぶ項目なし(すべて未チェック)
+- 認定の 3 項目(承認された用途以外で売らない・使わない・信用度や融資に使わない)にチェック
+- リモートコードを使っているか: いいえ(すべてのコードはパッケージ内)
 
-## 添付する画像
+## 添付する画像(`docs/store/`)
 
-- ストアのスクリーンショットは 1280×800 または 640×400 が必要。`docs/panel.png` と `docs/menu.png` は README 用なので、ストアに出すときは撮り直す
-- 小さいプロモ画像(440×280)、アイコン(128×128: `icons/icon128.png`)
+- スクリーンショット(1280×800): `screenshot-1.png`(一覧)、`screenshot-2.png`(バックアップとプライバシー)
+- 小さいプロモ画像(440×280): `promo-440x280.png`
+- アイコン(128×128): `icons/icon128.png`
+
+## 出す手順
+
+1. https://chrome.google.com/webstore/devconsole で開発者登録(5 USD)
+2. 「新しいアイテム」に `dist/gif-stash-chrome-<version>.zip`(`scripts/package.sh` で作成)をアップロード
+3. 上の各欄を貼る。審査に出す
