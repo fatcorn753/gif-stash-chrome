@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GIF Stash</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <header>
+    <input id="q" type="search" placeholder="絞り込み" aria-label="絞り込み">
+    <select id="kind" aria-label="種類">
+      <option value="">すべて</option>
+      <option value="media">画像・動画</option>
+      <option value="text">テキスト</option>
+    </select>
+    <button id="add-text" type="button">＋ テキスト</button>
+    <span id="count"></span>
+    <button id="menu-btn" type="button" aria-label="メニュー" title="メニュー">⋯</button>
+  </header>
+  <main>
+    <div id="grid"></div>
+    <section id="empty" hidden>
+      <h2>GIF Stash の使い方</h2>
+      <ol class="guide">
+        <li><b>ためる</b>画像・動画を右クリック →「GIF Stash に保存」。パネルへドラッグ&amp;ドロップ、⌘V での貼り付けも使えます。語録・名言は、文字列を選んで右クリック、または「＋ テキスト」から。</li>
+        <li><b>コピーする</b>カードをクリック。静止画は画像で、GIF・動画は元の URL がコピーされます(Discord などは貼ると展開されます)。</li>
+        <li><b>動いたまま貼る</b>カードを貼り付け先へ直接ドラッグ。URL が展開されない X などで使えます。</li>
+        <li><b>編集・削除</b>カードにカーソルを合わせると出るボタンから。</li>
+      </ol>
+      <p class="hint">ツールバーのアイコンか <kbd id="shortcut">Alt+Shift+G</kbd> でパネルを開きます。データはこのブラウザの中にだけ保存されます。右上の「⋯」からバックアップできます。</p>
+    </section>
+  </main>
+  <dialog id="menu">
+    <h2>メニュー</h2>
+    <p id="usage" class="hint"></p>
+    <div class="menu-list">
+      <button type="button" id="guide-btn">使い方</button>
+      <button type="button" id="export-btn">バックアップを書き出す…</button>
+      <button type="button" id="import-btn">バックアップから読み込む…</button>
+      <button type="button" id="shortcut-btn">ショートカットを変更…</button>
+    </div>
+    <p class="hint">バックアップはフォルダ(<code>GIFStash/</code>)に書き出されます。Mac アプリ版の保存先と同じ形式なので、互いに読み込めます。拡張機能を削除するとデータも消えるので、大事なものは書き出しておいてください。</p>
+    <div class="row"><button type="button" id="menu-close" class="primary">閉じる</button></div>
+  </dialog>
+  <dialog id="guide-dialog"></dialog>
+  <dialog id="editor">
+    <form method="dialog" id="editor-form">
+      <h2 id="editor-title">テキストを追加</h2>
+      <textarea id="editor-text" rows="6" placeholder="語録・名言など" required></textarea>
+      <input id="editor-source" type="text" placeholder="出典・発言者(任意)">
+      <div class="row">
+        <button type="button" id="editor-cancel">キャンセル</button>
+        <button type="submit" class="primary">保存</button>
+      </div>
+    </form>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="panel.js"></script>
+</body>
+</html>

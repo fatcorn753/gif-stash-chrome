@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "GIF Stash",
+  "version": "0.2.0",
+  "description": "気に入った GIF・画像・動画・テキストを右クリックでためておき、サイドパネルからクリックでコピー、ドラッグで貼り付けできる。",
+  "permissions": [
+    "contextMenus",
+    "unlimitedStorage",
+    "sidePanel",
+    "scripting",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "GIF Stash を開く",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "minimum_chrome_version": "114",
+  "commands": {
+    "open-panel": {
+      "suggested_key": {
+        "default": "Alt+Shift+G"
+      },
+      "description": "GIF Stash のパネルを開く"
+    }
+  }
+}

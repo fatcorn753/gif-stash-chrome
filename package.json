@@ -1,0 +1,10 @@
+{
+  "name": "gif-stash-chrome",
+  "private": true,
+  "type": "module",
+  "description": "GIF Stash (Chrome extension). 依存ライブラリなし。テストは Node 標準の node:test。",
+  "scripts": {
+    "test": "node --test",
+    "package": "./scripts/package.sh"
+  }
+}
