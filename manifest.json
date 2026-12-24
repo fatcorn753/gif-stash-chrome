@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "GIF Stash",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "気に入った GIF・画像・動画・テキストを右クリックでためておき、サイドパネルからクリックでコピー、ドラッグで貼り付けできる。",
   "permissions": [
     "contextMenus",
@@ -29,6 +29,14 @@
       "48": "icons/icon48.png"
     }
   },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["drop.js"],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
   "side_panel": {
     "default_path": "panel.html"
   },

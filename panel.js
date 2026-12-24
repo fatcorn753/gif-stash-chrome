@@ -207,6 +207,8 @@ grid.addEventListener("dragstart", (e) => {
   e.dataTransfer.items.add(file);
   // 自分のパネルへのドロップで二重追加しないための目印。フラグだと dragend が届かない場合に残る。
   e.dataTransfer.setData(INTERNAL, item.id);
+  // ページ側の drop.js がこの型を見て、ファイルを渡し直す
+  e.dataTransfer.setData("application/x-gif-stash-media", item.id);
 });
 
 const isInternal = (dt) => dt.types.includes(INTERNAL);

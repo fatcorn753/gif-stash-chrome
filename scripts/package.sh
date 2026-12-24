@@ -14,12 +14,12 @@ node --test >/dev/null
 node -e '
 const fs = require("fs");
 const m = JSON.parse(fs.readFileSync("manifest.json", "utf8"));
-const files = [m.background.service_worker, m.side_panel.default_path, ...Object.values(m.icons), ...Object.values(m.action.default_icon)];
+const files = [m.background.service_worker, ...m.content_scripts.flatMap((c) => c.js), m.side_panel.default_path, ...Object.values(m.icons), ...Object.values(m.action.default_icon)];
 const missing = files.filter((f) => !fs.existsSync(f));
 if (missing.length) { console.error("manifest が参照するファイルがありません:", missing.join(", ")); process.exit(1); }
 '
 
 rm -rf dist && mkdir -p dist
-zip -q -r "${OUT}" manifest.json background.js backup.js db.js lib.js panel.html panel.js panel.css icons -x "*.DS_Store"
+zip -q -r "${OUT}" manifest.json background.js backup.js db.js drop.js lib.js panel.html panel.js panel.css icons -x "*.DS_Store"
 echo "Packaged: ${OUT} ($(du -h "${OUT}" | cut -f1))"
 unzip -Z1 "${OUT}" | sed 's/^/  /'

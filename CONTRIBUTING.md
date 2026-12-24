@@ -29,6 +29,7 @@ npm test                  # node:test。依存ライブラリなし
 - **service worker では動的 `import()` が使えない**: `background.js` が読む `db.js`・`lib.js` は静的 import だけで書いてください
 - **Clipboard API は PNG しか書けない**: GIF・動画は URL コピーとドラッグで代替しています。ここは仕様の限界で、直せません
 - **`blob:` URL と Referer 必須のサイト**: service worker からは取れないので、`scripting.executeScript` でページの中から取り直します(`background.js` の `fetchInTab`)
+- **パネルから別ページへはファイルを渡せない**: `dataTransfer.items.add` した File は届かず、ファイル名の文字だけが入ります。`drop.js`(content script)がドロップを横取りし、background から中身を受け取ってドロップし直します
 - **自分のパネルからのドラッグを取り込まない**: `dataTransfer` の独自型 `application/x-gif-stash` を目印にしています。フラグだと `dragend` が届かず残ることがあります
 - **sidePanel.open はユーザー操作の中でしか呼べない**: ショートカット(`commands`)はこれに当たります
 - **バックアップの形式は Mac アプリ版と共通**: `index.json` の UUID は大文字、`createdAt` は小数秒なしの ISO 8601 です。Swift 側の `.iso8601` が小数秒を読めないためです。変えるときは Mac アプリ版と合わせてください
