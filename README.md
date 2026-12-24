@@ -68,7 +68,7 @@ git clone https://github.com/fatcorn753/gif-stash-chrome.git
 
 | 権限 | 理由 |
 | --- | --- |
-| `host_permissions: <all_urls>` | 右クリックした画像・動画を、どのサイトからでも取得するため。保存のときだけ使い、閲覧内容は読みません |
+| `host_permissions: <all_urls>` | 右クリックした画像・動画を、どのサイトからでも取得するため。閲覧内容は読みません。カードをドラッグして貼るとき、ドロップ先のページへファイルを渡すのにも使います |
 | `contextMenus` | 右クリックメニュー |
 | `sidePanel` | サイドパネル |
 | `scripting` | Referer や Cookie が要るサイトで、そのページの中から取得し直すため |
